@@ -1,0 +1,25 @@
+<footer class="bg-ace-blue-900 text-white py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="md:flex md:items-center md:justify-between">
+      <div class="mb-6 md:mb-0">
+        <h3 class="text-lg font-bold">ACE-DHH</h3>
+        <p class="text-gray-400 text-sm mt-1">Association of College Educators – Deaf and Hard of Hearing</p>
+        <a href="mailto:pub.acedhh@gmail.com" class="text-ace-blue-300 hover:text-white text-sm mt-2 block transition-colors">pub.acedhh@gmail.com</a>
+      </div>
+      
+      <div class="flex flex-col md:flex-row md:space-x-8 space-y-4 md:space-y-0 text-sm">
+        <%= link_to "Conference Registration", page_path("conference-registration"), class: "text-gray-300 hover:text-white" %>
+        <%= link_to "Payment", page_path("payment"), class: "text-gray-300 hover:text-white" %>
+        
+        <div class="flex items-center space-x-2">
+          <span class="text-gray-400">Cookie Notice</span>
+          <button class="bg-gray-700 hover:bg-gray-600 text-xs px-2 py-1 rounded border border-gray-600">Accept</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="mt-8 border-t border-gray-700 pt-8 text-center text-sm text-gray-400">
+      <p>&copy; <%= Time.current.year %> ACE-DHH. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

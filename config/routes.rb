@@ -1,14 +1,22 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  devise_for :users, ActiveAdmin::Devise.config
+  ActiveAdmin.routes(self)
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  # Health check
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Render dynamic PWA files from app/views/pwa/*
+  # PWA
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # Root path
+  root "pages#show", slug: "home"
+
+  # Checkout
+  post "checkout/create", to: "checkout#create", as: "checkout_create"
+  get "checkout/success", to: "checkout#success", as: "checkout_success"
+  get "checkout/cancel", to: "checkout#cancel", as: "checkout_cancel"
+
+  # Dynamic pages (must be last)
+  get "/:slug", to: "pages#show", as: :page
 end

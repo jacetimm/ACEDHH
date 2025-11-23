@@ -1,0 +1,197 @@
+<!-- Hero Section -->
+<section class="bg-gray-50 py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <!-- Video Thumbnail -->
+    <div class="mb-8">
+      <div class="aspect-w-16 aspect-h-9 bg-gray-200 rounded-lg overflow-hidden shadow-lg mx-auto max-w-4xl">
+        <!-- Placeholder for Vimeo Video -->
+        <div class="flex items-center justify-center h-96 bg-gray-800 text-white">
+          <span class="text-2xl">Vimeo Video Thumbnail Placeholder</span>
+        </div>
+      </div>
+    </div>
+
+    <h1 class="text-4xl font-extrabold text-gray-900 sm:text-5xl md:text-6xl mb-6">
+      <%= @page.hero_title.presence || "ACEDHH Announcement – Updated" %>
+    </h1>
+
+    <div class="mb-12">
+      <a href="<%= @page.hero_cta_url.presence || 'https://docs.google.com/forms' %>" target="_blank" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-ace-blue-600 hover:bg-ace-blue-700 md:py-4 md:text-lg md:px-10 shadow-md transition-all duration-200 transform hover:-translate-y-1">
+        <%= @page.hero_cta_text.presence || "Submit your Proposals" %>
+      </a>
+    </div>
+
+    <!-- Guiding Questions -->
+    <% if @page.guiding_questions.present? %>
+      <div class="text-left max-w-3xl mx-auto mb-12 bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+        <%= @page.guiding_questions %>
+      </div>
+    <% end %>
+
+    <!-- Social Media & Listserv -->
+    <div class="flex flex-col items-center space-y-6">
+      <div class="flex space-x-6">
+        <a href="#" class="text-gray-400 hover:text-ace-blue-600 transition-colors">
+          <span class="sr-only">Facebook</span>
+          <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" />
+          </svg>
+        </a>
+        <a href="#" class="text-gray-400 hover:text-ace-red-600 transition-colors">
+          <span class="sr-only">Instagram</span>
+          <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.468 2.37c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
+          </svg>
+        </a>
+      </div>
+      <button class="bg-ace-blue-600 hover:bg-ace-blue-700 text-white font-bold py-2 px-6 rounded-full shadow-md transition duration-150 ease-in-out transform hover:scale-105">
+        Click here to be added to our ListServ
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- About Us Section -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Banner Image -->
+    <div class="w-full h-64 bg-gray-300 rounded-lg mb-8 flex items-center justify-center">
+      <span class="text-2xl text-gray-500">Large Banner Image Placeholder</span>
+    </div>
+
+    <% if @page.about_content.present? %>
+      <div class="text-center mb-12">
+        <div class="text-xl text-gray-600 max-w-3xl mx-auto">
+          <%= @page.about_content %>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <!-- Vision Statement -->
+      <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 transition-transform duration-300 hover:-translate-y-1">
+        <div class="h-48 bg-gray-100 rounded-lg mb-6 flex items-center justify-center overflow-hidden">
+          <span class="text-gray-400 font-medium">Vision Image</span>
+        </div>
+        <h3 class="text-2xl font-bold text-ace-blue-800 mb-3">Vision Statement</h3>
+        <div class="text-gray-600 leading-relaxed">
+          <%= @page.vision_content.presence || "To be the premier organization for professionals in deaf education, fostering excellence in teacher preparation and research." %>
+        </div>
+      </div>
+
+      <!-- Mission Statement -->
+      <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 transition-transform duration-300 hover:-translate-y-1">
+        <div class="h-48 bg-gray-100 rounded-lg mb-6 flex items-center justify-center overflow-hidden">
+          <span class="text-gray-400 font-medium">Mission Image</span>
+        </div>
+        <h3 class="text-2xl font-bold text-ace-blue-800 mb-3">Mission Statement</h3>
+        <div class="text-gray-600 leading-relaxed">
+          <%= @page.mission_content.presence || "ACE-DHH promotes the preparation of highly qualified teachers and leaders in the field of deaf education through collaboration, advocacy, and scholarship." %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Conference Section -->
+<section class="py-20 bg-ace-blue-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="lg:flex lg:items-center lg:justify-between">
+      <div class="lg:w-1/2">
+        <h2 class="text-3xl font-extrabold text-ace-blue-900 sm:text-4xl mb-6">
+          2026 Conference
+        </h2>
+        <p class="text-xl text-gray-700 mb-3 flex items-center">
+          <svg class="w-6 h-6 mr-2 text-ace-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+          <strong>Possible Dates:</strong>&nbsp;January 28–31, 2026
+        </p>
+        <p class="text-xl text-gray-700 mb-8 flex items-center">
+          <svg class="w-6 h-6 mr-2 text-ace-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          <strong>Location:</strong>&nbsp;Denver, CO
+        </p>
+        <div class="mt-8">
+          <%= link_to "Conference Details", page_path("conference-schedule"), class: "text-ace-blue-600 hover:text-ace-blue-800 font-bold text-lg flex items-center group" %>
+        </div>
+      </div>
+      <div class="mt-8 lg:mt-0 lg:w-1/2">
+        <div class="h-64 bg-gray-300 rounded-lg shadow-lg flex items-center justify-center">
+          <span class="text-gray-500">The Curtis Denver–Doubletree Image</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MLE-SIG Section -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="lg:flex lg:items-center lg:justify-between flex-row-reverse">
+      <div class="lg:w-1/2 lg:pl-12">
+        <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl mb-4">
+          MLE-SIG
+        </h2>
+        <h3 class="text-xl font-medium text-gray-700 mb-4">
+          Multilingual Education Special Interest Group
+        </h3>
+        <div class="text-gray-600 mb-8 leading-relaxed">
+          <%= @page.mle_content.presence || "Join us for our pre-conference day dedicated to multilingual learners. Connect with colleagues and explore best practices." %>
+        </div>
+        <a href="#" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-ace-red-600 hover:bg-ace-red-700 shadow-md transition-colors duration-200">
+          Learn More at Council on Deaf Education
+        </a>
+      </div>
+      <div class="mt-8 lg:mt-0 lg:w-1/2">
+        <div class="h-64 bg-gray-300 rounded-lg shadow-lg flex items-center justify-center">
+          <span class="text-gray-500">MLE-SIG Group Image</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-20 bg-ace-blue-50">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-extrabold text-center text-ace-blue-900 mb-8">
+      Contact Us
+    </h2>
+    <div class="bg-white py-10 px-6 shadow-xl rounded-2xl sm:px-12 border border-gray-100">
+      <form class="mb-0 space-y-6" action="#" method="POST">
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+          <div class="mt-1">
+            <input id="name" name="name" type="text" required class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-ace-blue-500 focus:border-ace-blue-500 sm:text-sm transition-shadow duration-200">
+          </div>
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
+          <div class="mt-1">
+            <input id="email" name="email" type="email" autocomplete="email" required class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-ace-blue-500 focus:border-ace-blue-500 sm:text-sm transition-shadow duration-200">
+          </div>
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+          <div class="mt-1">
+            <textarea id="message" name="message" rows="4" required class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-ace-blue-500 focus:border-ace-blue-500 sm:text-sm transition-shadow duration-200"></textarea>
+          </div>
+        </div>
+
+        <!-- ReCAPTCHA Placeholder -->
+        <div class="flex justify-center">
+          <div class="bg-gray-50 border border-gray-200 p-4 rounded flex items-center space-x-4">
+            <div class="w-6 h-6 border-2 border-gray-400 rounded-sm"></div>
+            <span class="text-sm text-gray-600">I'm not a robot (ReCAPTCHA Placeholder)</span>
+          </div>
+        </div>
+
+        <div>
+          <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-bold text-white bg-ace-blue-600 hover:bg-ace-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ace-blue-500 transition-colors duration-200">
+            Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

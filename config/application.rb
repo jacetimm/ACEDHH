@@ -21,7 +21,8 @@ module Acedhh
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    # config.time_zone = "Central Time (US & Canada)"
-    # config.eager_load_paths << Rails.root.join("extras")
+    # Allow iframes for video embedding
+    config.action_text.sanitizer_allowed_tags = %w[a abbr acronym address b big blockquote br cite code dd del dfn div dl dt em h1 h2 h3 h4 h5 h6 hr i img ins kbd li mark ol p pre samp small span strong sub sup time tt ul var iframe video audio source track action-text-attachment figure figcaption]
+    config.action_text.sanitizer_allowed_attributes = %w[href src width height alt cite datetime title class name xml:lang abbr allowfullscreen frameborder sgid content-type filename filesize url previewable presentation caption]
   end
 end
